@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Involved | NeoLuminate</title>
+  <meta name="description" content="Volunteer, donate, or partner with NeoLuminate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Neo<span>Luminate</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="mission.html">Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html" class="active">Get Involved</a>
+        <button class="btn btn-small btn-outline-dark" data-open="volunteer">Volunteer</button>
+        <button class="btn btn-small" data-open="donate">Donate</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Join us</p>
+        <h1>Get involved</h1>
+        <p class="lead">There are many ways to help. Find the one that fits you.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon">🙌</div>
+            <h3>Volunteer</h3>
+            <p>Give your time and skills to mentor, teach, or help at events.</p>
+            <button class="btn btn-small" data-open="volunteer">Sign up to volunteer</button>
+          </article>
+          <article class="card reveal">
+            <div class="icon">💛</div>
+            <h3>Donate</h3>
+            <p>Your gift funds programs that open doors for people in our community.</p>
+            <button class="btn btn-small" data-open="donate">Make a donation</button>
+          </article>
+          <article class="card reveal">
+            <div class="icon">🏢</div>
+            <h3>Partner with us</h3>
+            <p>Businesses and organizations can sponsor programs or host fundraisers.</p>
+            <a class="btn btn-small" href="mailto:hello@neoluminate.org">Contact us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Other ways to help</h2>
+          <ul class="checklist">
+            <li>Host a fundraiser</li>
+            <li>Share our story on social media</li>
+            <li>Introduce us to a partner organization</li>
+          </ul>
+        </div>
+        <form class="signup reveal" id="signup-form" novalidate>
+          <h3>Stay in the loop</h3>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn">Join our newsletter</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">Neo<span>Luminate</span></a>
+      <p>&copy; <span id="year"></span> NeoLuminate. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="mission.html">Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html">Get Involved</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
