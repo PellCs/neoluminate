@@ -1,1 +1,154 @@
-<h1>Hello from neoluminate.org</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeoLuminate | Lighting the way forward</title>
+  <meta name="description" content="NeoLuminate is a nonprofit organization dedicated to creating brighter futures for communities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo">Neo<span>Luminate</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#impact">Impact</a>
+        <a href="#involved">Get Involved</a>
+        <a href="#donate" class="btn btn-small">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">A nonprofit organization</p>
+        <h1>Lighting the way to a <em>brighter</em> tomorrow.</h1>
+        <p class="lead">NeoLuminate empowers communities through education, opportunity, and hope. Together, we turn small sparks into lasting change.</p>
+        <div class="hero-actions">
+          <a href="#donate" class="btn">Donate Now</a>
+          <a href="#involved" class="btn btn-outline">Volunteer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section id="mission" class="section">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Our mission</h2>
+          <p>We believe every person deserves the chance to thrive. NeoLuminate partners with local communities to remove barriers and build the tools people need to shape their own futures.</p>
+          <p>Every program we run is guided by three values: dignity, collaboration, and transparency.</p>
+        </div>
+        <div class="values reveal">
+          <div class="value"><h3>Dignity</h3><p>We listen first and serve with respect.</p></div>
+          <div class="value"><h3>Collaboration</h3><p>Lasting change is built together.</p></div>
+          <div class="value"><h3>Transparency</h3><p>You'll always know where your support goes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section id="programs" class="section section-alt">
+      <div class="container">
+        <h2 class="center reveal">What we do</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon">📚</div>
+            <h3>Education Access</h3>
+            <p>Mentorship, tutoring, and learning resources for students who need them most.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">🌱</div>
+            <h3>Community Growth</h3>
+            <p>Skills training and small-grant programs that help local initiatives flourish.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">💡</div>
+            <h3>Innovation Labs</h3>
+            <p>Hands-on technology programs that open doors to the careers of tomorrow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section id="impact" class="section impact">
+      <div class="container">
+        <h2 class="center reveal">Our impact so far</h2>
+        <div class="stats">
+          <div class="stat reveal"><span class="num" data-target="12000">0</span><span class="plus">+</span><p>People supported</p></div>
+          <div class="stat reveal"><span class="num" data-target="85">0</span><span class="plus">+</span><p>Community partners</p></div>
+          <div class="stat reveal"><span class="num" data-target="94">0</span><span class="plus">%</span><p>Funds go to programs</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Involved -->
+    <section id="involved" class="section">
+      <div class="container split">
+        <div class="reveal">
+          <h2>Get involved</h2>
+          <p>There are many ways to help. Volunteer your time, share our story, or partner with us as an organization or business.</p>
+          <ul class="checklist">
+            <li>Volunteer with a local program</li>
+            <li>Become a corporate partner</li>
+            <li>Host a fundraiser</li>
+          </ul>
+        </div>
+        <form class="signup reveal" id="signup-form" novalidate>
+          <h3>Stay in the loop</h3>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn">Join our newsletter</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Donate -->
+    <section id="donate" class="donate">
+      <div class="container center reveal">
+        <h2>Your gift makes light.</h2>
+        <p>Every donation, big or small, helps us reach more people.</p>
+        <div class="amounts" role="group" aria-label="Donation amount">
+          <button class="amount" data-amount="25">$25</button>
+          <button class="amount active" data-amount="50">$50</button>
+          <button class="amount" data-amount="100">$100</button>
+          <button class="amount" data-amount="250">$250</button>
+        </div>
+        <a href="#" class="btn btn-light" id="donate-btn">Donate $50</a>
+        <p class="small">NeoLuminate is a registered nonprofit. Donations may be tax-deductible.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="logo">Neo<span>Luminate</span></a>
+      <p>&copy; <span id="year"></span> NeoLuminate. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
