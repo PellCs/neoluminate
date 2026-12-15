@@ -227,3 +227,13 @@ form .btn { width: 100%; margin-top: 22px; }
   .ceo { grid-template-columns: 1fr; gap: 30px; }
   .ceo-photo { max-width: 380px; }
 }
+
+/* Announcement banner */
+.site-banner { display: block; background: var(--gold); color: var(--navy); text-align: center; padding: 10px 16px; font-weight: 600; font-size: .95rem; text-decoration: none; }
+a.site-banner:hover { background: var(--gold-dark); }
+
+/* Stories + events */
+.story-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 16px; background: var(--cream); }
+.story-by { color: var(--gold-dark); font-weight: 600; margin-top: 12px; }
+.event-when { color: var(--gold-dark); font-weight: 600; margin-bottom: 4px; }
+.event-where { color: var(--muted); font-size: .92rem; margin-bottom: 10px; }
