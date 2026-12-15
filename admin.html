@@ -13,32 +13,27 @@
     body { background: #f4f1e8; }
     .hidden { display: none !important; }
 
-    /* Login */
     .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
     .login-box { background: #fff; padding: 40px; border-radius: 20px; box-shadow: var(--shadow); width: min(400px, 100%); }
     .login-box h1 { font-size: 1.8rem; margin-bottom: 6px; }
 
-    /* App layout */
     .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
-    .side { background: var(--navy); color: #fff; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+    .side { background: var(--navy); color: #fff; padding: 28px 18px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
     .side .logo { color: #fff; margin: 0 10px 24px; display: block; }
-    .side button.nav-btn {
-      background: none; border: 0; color: rgba(255,255,255,.75); text-align: left;
-      padding: 12px 14px; border-radius: 10px; font: inherit; font-weight: 500; cursor: pointer; transition: .2s;
-    }
+    .side button.nav-btn { background: none; border: 0; color: rgba(255,255,255,.75); text-align: left; padding: 12px 14px; border-radius: 10px; font: inherit; font-weight: 500; cursor: pointer; transition: .2s; }
     .side button.nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
     .side button.nav-btn.active { background: var(--gold); color: var(--navy); font-weight: 600; }
     .side .spacer { flex: 1; }
     .side .who { font-size: .8rem; color: rgba(255,255,255,.55); margin: 0 14px 8px; word-break: break-all; }
 
-    main.panel { padding: 36px; overflow-x: hidden; }
+    main.panel { padding: 36px; overflow-x: hidden; min-width: 0; }
     .view h2 { font-size: 1.8rem; }
     .view-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 
-    .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 30px; }
+    .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 30px; }
     .kpi { background: #fff; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
     .kpi .label { color: var(--muted); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-    .kpi .value { font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--navy); font-weight: 700; margin-top: 4px; }
+    .kpi .value { font-family: 'Fraunces', serif; font-size: 2.1rem; color: var(--navy); font-weight: 700; margin-top: 4px; }
 
     .box { background: #fff; border-radius: 16px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 24px; }
     .box h3 { margin-bottom: 14px; }
@@ -46,9 +41,29 @@
     table { width: 100%; border-collapse: collapse; font-size: .92rem; }
     th { text-align: left; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding: 10px 12px; border-bottom: 2px solid #eee; white-space: nowrap; }
     td { padding: 12px; border-bottom: 1px solid #f0ede4; vertical-align: top; }
+    td.nowrap { white-space: nowrap; }
+    .sub { color: var(--muted); font-size: .8rem; }
     .empty { color: var(--muted); padding: 10px 0; }
-    .link-del { background: none; border: 0; color: #d64545; cursor: pointer; font: inherit; font-size: .85rem; }
-    .link-del:hover { text-decoration: underline; }
+    .link-del, .link-act { background: none; border: 0; cursor: pointer; font: inherit; font-size: .85rem; padding: 0; }
+    .link-del { color: #d64545; }
+    .link-act { color: var(--gold-dark); font-weight: 600; }
+    .link-del:hover, .link-act:hover { text-decoration: underline; }
+    .link-act:disabled { opacity: .5; cursor: default; }
+
+    select.mini { width: auto; padding: 6px 10px; border-radius: 8px; font-size: .88rem; }
+    textarea.notes { min-width: 200px; min-height: 60px; font-size: .88rem; padding: 8px 10px; }
+    input[type=checkbox] { width: auto; }
+    label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-top: 16px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .toolbar input[type=search] { flex: 1; min-width: 200px; }
+    .toolbar select, .toolbar input[type=date] { width: auto; }
+    .toolbar input, .toolbar select { padding: 10px 14px; }
+    .toolbar label { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: .85rem; }
+
+    .formbox .btn { width: auto; margin-top: 0; }
+    .form-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .thumb { max-width: 160px; max-height: 120px; border-radius: 10px; margin: 8px 0; display: block; object-fit: cover; }
 
     fieldset { border: 0; background: #fff; border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px; }
     legend { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.2rem; color: var(--navy); padding: 0 8px; float: left; width: 100%; margin-bottom: 8px; }
@@ -57,6 +72,10 @@
     .img-prev { display: block; max-width: 220px; max-height: 220px; border-radius: 12px; margin: 8px 0 10px; object-fit: cover; background: var(--cream); }
     .save-bar { position: sticky; bottom: 0; background: #f4f1e8; padding: 14px 0; display: flex; align-items: center; gap: 16px; }
     .save-bar .btn { width: auto; margin: 0; }
+
+    #toast { position: fixed; right: 20px; bottom: 20px; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; z-index: 200; max-width: 340px; }
+    #toast.show { opacity: 1; transform: none; }
+    #toast.bad { background: #b83232; }
 
     @media (max-width: 800px) {
       .app { grid-template-columns: 1fr; }
@@ -91,36 +110,112 @@
       <button class="nav-btn" data-view="donations">Donations</button>
       <button class="nav-btn" data-view="volunteers">Volunteers</button>
       <button class="nav-btn" data-view="newsletter">Newsletter</button>
+      <button class="nav-btn" data-view="events">Events</button>
+      <button class="nav-btn" data-view="stories">Stories</button>
       <button class="nav-btn" data-view="content">Edit site content</button>
+      <button class="nav-btn" data-view="activity">Activity log</button>
       <div class="spacer"></div>
       <div class="who" id="who"></div>
       <button class="nav-btn" id="logout">Log out</button>
     </aside>
 
     <main class="panel">
+
+      <!-- Overview -->
       <section class="view" id="view-overview">
         <div class="view-head"><h2>Overview</h2><a class="btn btn-small btn-outline-dark" href="index.html" target="_blank" rel="noopener">View site</a></div>
         <div class="cards-row" id="kpis"></div>
         <div class="box"><h3>Recent donations</h3><div id="recent-donations"></div></div>
         <div class="box"><h3>Recent volunteer sign-ups</h3><div id="recent-volunteers"></div></div>
+        <div class="box"><h3>Recent activity</h3><div id="recent-activity"></div></div>
       </section>
 
+      <!-- Donations -->
       <section class="view hidden" id="view-donations">
         <div class="view-head"><h2>Donations</h2><button class="btn btn-small" data-export="donations">Export CSV</button></div>
-        <p class="hint">These are pledges submitted through the donate popup. Real payments will show here once a payment processor is connected.</p>
+        <p class="hint">Pledges come from the donate popup. Mark a donation <strong>Received</strong> once the money arrives, then send the donor a receipt.</p>
+        <div class="toolbar" data-for="donations">
+          <input type="search" data-f="q" placeholder="Search name or email...">
+          <select data-f="status"><option value="">All statuses</option><option value="pledged">Pledged</option><option value="received">Received</option></select>
+          <label>From <input type="date" data-f="from"></label>
+          <label>To <input type="date" data-f="to"></label>
+        </div>
         <div class="box" id="tbl-donations"></div>
       </section>
 
+      <!-- Volunteers -->
       <section class="view hidden" id="view-volunteers">
         <div class="view-head"><h2>Volunteers</h2><button class="btn btn-small" data-export="volunteers">Export CSV</button></div>
+        <div class="toolbar" data-for="volunteers">
+          <input type="search" data-f="q" placeholder="Search name, email, notes...">
+          <select data-f="status"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="active">Active</option><option value="declined">Declined</option></select>
+          <label>From <input type="date" data-f="from"></label>
+          <label>To <input type="date" data-f="to"></label>
+        </div>
         <div class="box" id="tbl-volunteers"></div>
       </section>
 
+      <!-- Newsletter -->
       <section class="view hidden" id="view-newsletter">
         <div class="view-head"><h2>Newsletter subscribers</h2><button class="btn btn-small" data-export="newsletter">Export CSV</button></div>
+        <div class="toolbar" data-for="newsletter">
+          <input type="search" data-f="q" placeholder="Search name or email...">
+          <label>From <input type="date" data-f="from"></label>
+          <label>To <input type="date" data-f="to"></label>
+        </div>
         <div class="box" id="tbl-newsletter"></div>
       </section>
 
+      <!-- Events -->
+      <section class="view hidden" id="view-events">
+        <div class="view-head"><h2>Events</h2></div>
+        <form class="box formbox" id="event-form">
+          <h3 id="event-form-title">Add an event</h3>
+          <input type="hidden" id="ev-id">
+          <label for="ev-title">Title</label>
+          <input type="text" id="ev-title" maxlength="200" required>
+          <div class="form-row">
+            <div><label for="ev-start">Date and time</label><input type="datetime-local" id="ev-start" required></div>
+            <div><label for="ev-loc">Location</label><input type="text" id="ev-loc" maxlength="300"></div>
+          </div>
+          <label for="ev-desc">Description</label>
+          <textarea id="ev-desc" maxlength="3000"></textarea>
+          <label class="check"><input type="checkbox" id="ev-pub" checked> Published (visible on the website)</label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-small">Save event</button>
+            <button type="button" class="btn btn-small btn-outline-dark" id="ev-cancel">Clear form</button>
+          </div>
+        </form>
+        <div class="box"><h3>All events</h3><div id="tbl-events"></div></div>
+        <div class="box"><h3>RSVPs</h3><div id="tbl-rsvps"></div></div>
+      </section>
+
+      <!-- Stories -->
+      <section class="view hidden" id="view-stories">
+        <div class="view-head"><h2>Stories</h2></div>
+        <form class="box formbox" id="story-form">
+          <h3 id="story-form-title">Add a story</h3>
+          <input type="hidden" id="st-id">
+          <input type="hidden" id="st-img">
+          <label for="st-title">Title</label>
+          <input type="text" id="st-title" maxlength="200" required>
+          <label for="st-person">Person or group (optional)</label>
+          <input type="text" id="st-person" maxlength="200">
+          <label for="st-body">Story</label>
+          <textarea id="st-body" rows="5" maxlength="5000"></textarea>
+          <label for="st-file">Photo (optional, max 5 MB)</label>
+          <input type="file" id="st-file" accept="image/*">
+          <img class="thumb hidden" id="st-prev" alt="">
+          <label class="check"><input type="checkbox" id="st-pub" checked> Published (visible on the website)</label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-small">Save story</button>
+            <button type="button" class="btn btn-small btn-outline-dark" id="st-cancel">Clear form</button>
+          </div>
+        </form>
+        <div class="box"><h3>All stories</h3><div id="tbl-stories"></div></div>
+      </section>
+
+      <!-- Site content -->
       <section class="view hidden" id="view-content">
         <div class="view-head"><h2>Edit site content</h2></div>
         <p class="hint">Leave a field empty to use the page's default. Changes appear on the live site right after you save.</p>
@@ -130,9 +225,23 @@
           <span class="form-msg" id="save-msg" role="status"></span>
         </div>
       </section>
+
+      <!-- Activity -->
+      <section class="view hidden" id="view-activity">
+        <div class="view-head"><h2>Activity log</h2><button class="btn btn-small" data-export="activity">Export CSV</button></div>
+        <p class="hint">A record of changes made by logged-in admins. It can't be edited from this page.</p>
+        <div class="toolbar" data-for="activity">
+          <input type="search" data-f="q" placeholder="Search who, what, or where...">
+          <label>From <input type="date" data-f="from"></label>
+          <label>To <input type="date" data-f="to"></label>
+        </div>
+        <div class="box" id="tbl-activity"></div>
+      </section>
+
     </main>
   </div>
 
+  <div id="toast" role="status"></div>
   <script type="module" src="admin.js"></script>
 </body>
 </html>
