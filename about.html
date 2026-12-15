@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | NeoLuminate</title>
+  <meta name="description" content="Learn about NeoLuminate, our story, and our leadership.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Neo<span>Luminate</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="about.html" class="active">About</a>
+        <a href="mission.html">Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html">Get Involved</a>
+        <button class="btn btn-small btn-outline-dark" data-open="volunteer">Volunteer</button>
+        <button class="btn btn-small" data-open="donate">Donate</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Who we are</p>
+        <h1>About NeoLuminate</h1>
+        <p class="lead pre" data-edit="about_intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2 class="reveal">Our story</h2>
+        <p class="pre reveal" data-edit="about_story">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="center reveal">Meet our CEO</h2>
+        <div class="ceo reveal" style="margin-top:40px">
+          <img class="ceo-photo" data-edit-img="ceo_photo" src="https://placehold.co/600x700/e9e2cf/0e1b3d?text=CEO+Photo" alt="Portrait of our CEO">
+          <div>
+            <h3 data-edit="ceo_name" style="font-size:1.8rem">Jane Doe</h3>
+            <p class="ceo-role" data-edit="ceo_title">Founder &amp; CEO</p>
+            <p class="pre" data-edit="ceo_bio">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate">
+      <div class="container center reveal">
+        <h2>Be part of our story.</h2>
+        <p>Join the people helping us light the way.</p>
+        <button class="btn btn-light" data-open="donate">Donate Now</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo">Neo<span>Luminate</span></a>
+      <p>&copy; <span id="year"></span> NeoLuminate. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="mission.html">Mission</a>
+        <a href="programs.html">Programs</a>
+        <a href="impact.html">Impact</a>
+        <a href="get-involved.html">Get Involved</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
