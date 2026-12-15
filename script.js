@@ -1,5 +1,7 @@
 // ---------- Database (optional: site still works without it) ----------
 let dbPromise = null;
+let rsvpEventId = null;
+
 function getDB() {
   if (!dbPromise) {
     dbPromise = import('./supabase-client.js').then(m => m.supabase).catch(() => null);
@@ -15,22 +17,135 @@ async function saveRow(table, row) {
   return !error;
 }
 
-// ---------- Load editable content from dashboard ----------
+// ---------- Small helpers ----------
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const isHttpUrl = u => /^https?:\/\//i.test(u || '');
+const isEmailish = v => !!v && !/\s/.test(v) && v.includes('@');
+
+// ---------- Apply editable content from the dashboard ----------
+function applyContent(map) {
+  document.querySelectorAll('[data-edit]').forEach(n => {
+    if (map[n.dataset.edit]) n.textContent = map[n.dataset.edit];
+  });
+  document.querySelectorAll('[data-edit-img]').forEach(n => {
+    if (map[n.dataset.editImg]) n.src = map[n.dataset.editImg];
+  });
+  document.querySelectorAll('[data-edit-mailto]').forEach(n => {
+    const v = map[n.dataset.editMailto];
+    if (isEmailish(v)) n.href = 'mailto:' + v;
+  });
+
+  // Announcement banner
+  if (map.banner_text) {
+    let bar;
+    if (isHttpUrl(map.banner_link)) {
+      bar = el('a', 'site-banner', map.banner_text);
+      bar.href = map.banner_link;
+    } else {
+      bar = el('div', 'site-banner', map.banner_text);
+    }
+    document.body.prepend(bar);
+  }
+
+  // Footer: contact email + social links
+  const links = document.querySelector('.footer-links');
+  if (links) {
+    if (isEmailish(map.contact_email)) {
+      const a = el('a', null, 'Contact');
+      a.href = 'mailto:' + map.contact_email;
+      links.append(a);
+    }
+    [['social_instagram', 'Instagram'], ['social_facebook', 'Facebook'], ['social_x', 'X']].forEach(([k, label]) => {
+      if (isHttpUrl(map[k])) {
+        const a = el('a', null, label);
+        a.href = map[k];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        links.append(a);
+      }
+    });
+  }
+  if (map.footer_text) {
+    const p = document.querySelector('.footer-inner p');
+    if (p) p.textContent = map.footer_text;
+  }
+}
+
+// ---------- Stories (Impact page) ----------
+async function loadStories(db) {
+  const section = document.getElementById('stories-section');
+  if (!section) return;
+  const { data } = await db.from('stories').select('*').eq('published', true)
+    .order('created_at', { ascending: false }).limit(12);
+  if (!data || !data.length) return; // keep the "coming soon" text
+
+  const wrap = el('div', 'container');
+  wrap.append(el('h2', 'center', 'Stories from our community'));
+  const grid = el('div', 'cards');
+  data.forEach(s => {
+    const card = el('article', 'card');
+    if (s.image_url) {
+      const img = el('img', 'story-img');
+      img.src = s.image_url;
+      img.alt = '';
+      img.loading = 'lazy';
+      card.append(img);
+    }
+    card.append(el('h3', null, s.title));
+    if (s.body) card.append(el('p', 'pre', s.body));
+    if (s.person) card.append(el('p', 'story-by', '— ' + s.person));
+    grid.append(card);
+  });
+  wrap.append(grid);
+  section.replaceChildren(wrap);
+}
+
+// ---------- Events (Get Involved page) ----------
+async function loadEvents(db) {
+  const section = document.getElementById('events-section');
+  const grid = document.getElementById('events');
+  if (!section || !grid) return;
+  const since = new Date(Date.now() - 6 * 3600 * 1000).toISOString();
+  const { data } = await db.from('events').select('*').eq('published', true)
+    .gte('starts_at', since).order('starts_at', { ascending: true }).limit(12);
+  if (!data || !data.length) return;
+
+  grid.replaceChildren();
+  data.forEach(ev => {
+    const card = el('article', 'card');
+    card.append(el('p', 'event-when', new Date(ev.starts_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })));
+    card.append(el('h3', null, ev.title));
+    if (ev.location) card.append(el('p', 'event-where', ev.location));
+    if (ev.description) card.append(el('p', 'pre', ev.description));
+    const btn = el('button', 'btn btn-small', 'RSVP');
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      rsvpEventId = ev.id;
+      document.getElementById('rsvp-title').textContent = 'RSVP: ' + ev.title;
+      document.getElementById('rsvp-msg').textContent = '';
+      openModal('rsvp');
+    });
+    card.append(btn);
+    grid.append(card);
+  });
+  section.hidden = false;
+}
+
 (async () => {
   const db = await getDB();
   if (!db) return;
   const { data } = await db.from('site_content').select('key,value');
-  if (!data) return;
-  const map = Object.fromEntries(data.map(r => [r.key, r.value]));
-  document.querySelectorAll('[data-edit]').forEach(el => {
-    if (map[el.dataset.edit]) el.textContent = map[el.dataset.edit];
-  });
-  document.querySelectorAll('[data-edit-img]').forEach(el => {
-    if (map[el.dataset.editImg]) el.src = map[el.dataset.editImg];
-  });
+  if (data) applyContent(Object.fromEntries(data.map(r => [r.key, r.value])));
+  loadStories(db);
+  loadEvents(db);
 })();
 
-// ---------- Inject popups (volunteer + donate) on every page ----------
+// ---------- Inject popups (volunteer + donate + rsvp) on every page ----------
 const modalsHTML = `
 <div class="modal" id="modal-volunteer" role="dialog" aria-modal="true" aria-labelledby="vol-title">
   <div class="modal-box">
@@ -97,6 +212,22 @@ const modalsHTML = `
       <button type="submit" class="btn" id="donate-submit">Donate $50</button>
       <p class="form-msg" id="donate-msg" role="status"></p>
       <p class="small" style="margin-top:10px">NeoLuminate is a registered nonprofit. Donations may be tax-deductible.</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-rsvp" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Close">&times;</button>
+    <h2 id="rsvp-title">RSVP</h2>
+    <p class="modal-sub">Let us know you're coming.</p>
+    <form id="rsvp-form" novalidate>
+      <label for="r-name">Full name</label>
+      <input type="text" id="r-name" required>
+      <label for="r-email">Email</label>
+      <input type="email" id="r-email" placeholder="you@example.com" required>
+      <button type="submit" class="btn">Confirm RSVP</button>
+      <p class="form-msg" id="rsvp-msg" role="status"></p>
     </form>
   </div>
 </div>`;
@@ -248,6 +379,40 @@ donForm.addEventListener('submit', async e => {
   donMsg.className = 'form-msg ok';
 });
 
+// ---------- RSVP form ----------
+const rsvpForm = document.getElementById('rsvp-form');
+const rsvpMsg = document.getElementById('rsvp-msg');
+
+rsvpForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('r-name');
+  const email = document.getElementById('r-email');
+  const emailOk = EMAIL_RE.test(email.value.trim());
+
+  name.classList.toggle('invalid', !name.value.trim());
+  email.classList.toggle('invalid', !emailOk);
+
+  if (!rsvpEventId || !name.value.trim() || !emailOk) {
+    rsvpMsg.textContent = 'Please enter your name and a valid email.';
+    rsvpMsg.className = 'form-msg err';
+    return;
+  }
+
+  const ok = await saveRow('event_rsvps', {
+    event_id: rsvpEventId,
+    name: name.value.trim(),
+    email: email.value.trim()
+  });
+  if (!ok) {
+    rsvpMsg.textContent = 'Something went wrong. Please try again.';
+    rsvpMsg.className = 'form-msg err';
+    return;
+  }
+  rsvpMsg.textContent = `Thank you, ${name.value.trim()}! You're on the list.`;
+  rsvpMsg.className = 'form-msg ok';
+  rsvpForm.reset();
+});
+
 // ---------- Mobile menu ----------
 const toggle = document.querySelector('.nav-toggle');
 const navLinks = document.getElementById('nav-links');
@@ -266,7 +431,7 @@ const revealObserver = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+document.querySelectorAll('.reveal').forEach(n => revealObserver.observe(n));
 
 // ---------- Newsletter form (Get Involved page) ----------
 const form = document.getElementById('signup-form');
