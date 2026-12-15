@@ -217,3 +217,13 @@ form .btn { width: 100%; margin-top: 22px; }
   .reveal { transition: none; opacity: 1; transform: none; }
   .modal, .modal-box { transition: none; }
 }
+
+/* About page + editable text */
+.pre { white-space: pre-line; }
+.ceo { display: grid; grid-template-columns: 380px 1fr; gap: 60px; align-items: center; }
+.ceo-photo { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--cream); }
+.ceo-role { color: var(--gold-dark); font-weight: 600; margin-bottom: 1rem; }
+@media (max-width: 900px) {
+  .ceo { grid-template-columns: 1fr; gap: 30px; }
+  .ceo-photo { max-width: 380px; }
+}
