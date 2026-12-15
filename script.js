@@ -1,3 +1,35 @@
+// ---------- Database (optional: site still works without it) ----------
+let dbPromise = null;
+function getDB() {
+  if (!dbPromise) {
+    dbPromise = import('./supabase-client.js').then(m => m.supabase).catch(() => null);
+  }
+  return dbPromise;
+}
+
+async function saveRow(table, row) {
+  const db = await getDB();
+  if (!db) { console.log('[not saved, database not connected]', table, row); return true; }
+  const { error } = await db.from(table).insert(row);
+  if (error) console.error(error);
+  return !error;
+}
+
+// ---------- Load editable content from dashboard ----------
+(async () => {
+  const db = await getDB();
+  if (!db) return;
+  const { data } = await db.from('site_content').select('key,value');
+  if (!data) return;
+  const map = Object.fromEntries(data.map(r => [r.key, r.value]));
+  document.querySelectorAll('[data-edit]').forEach(el => {
+    if (map[el.dataset.edit]) el.textContent = map[el.dataset.edit];
+  });
+  document.querySelectorAll('[data-edit-img]').forEach(el => {
+    if (map[el.dataset.editImg]) el.src = map[el.dataset.editImg];
+  });
+})();
+
 // ---------- Inject popups (volunteer + donate) on every page ----------
 const modalsHTML = `
 <div class="modal" id="modal-volunteer" role="dialog" aria-modal="true" aria-labelledby="vol-title">
@@ -91,7 +123,6 @@ function closeModal(modal) {
 
 document.querySelectorAll('[data-open]').forEach(btn =>
   btn.addEventListener('click', () => {
-    // close mobile menu if open
     const nl = document.getElementById('nav-links');
     if (nl) nl.classList.remove('open');
     openModal(btn.dataset.open);
@@ -110,17 +141,19 @@ document.addEventListener('keydown', e => {
   }
 });
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 // ---------- Volunteer form ----------
 const volForm = document.getElementById('volunteer-form');
 const volMsg = document.getElementById('volunteer-msg');
 
-volForm.addEventListener('submit', e => {
+volForm.addEventListener('submit', async e => {
   e.preventDefault();
   const first = document.getElementById('v-first');
   const last = document.getElementById('v-last');
   const email = document.getElementById('v-email');
   const interest = document.getElementById('v-interest');
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  const emailOk = EMAIL_RE.test(email.value.trim());
 
   first.classList.toggle('invalid', !first.value.trim());
   last.classList.toggle('invalid', !last.value.trim());
@@ -133,19 +166,23 @@ volForm.addEventListener('submit', e => {
     return;
   }
 
-  const data = {
-    firstName: first.value.trim(),
-    lastName: last.value.trim(),
+  const row = {
+    first_name: first.value.trim(),
+    last_name: last.value.trim(),
     email: email.value.trim(),
     phone: document.getElementById('v-phone').value.trim(),
     interest: interest.value,
     availability: document.getElementById('v-avail').value,
     message: document.getElementById('v-message').value.trim()
   };
-  // TODO: send `data` to your backend or form service (Formspree, Google Forms, etc.)
-  console.log('Volunteer submission:', data);
 
-  volMsg.textContent = `Thank you, ${data.firstName}! We'll be in touch soon.`;
+  const ok = await saveRow('volunteers', row);
+  if (!ok) {
+    volMsg.textContent = 'Something went wrong. Please try again.';
+    volMsg.className = 'form-msg err';
+    return;
+  }
+  volMsg.textContent = `Thank you, ${row.first_name}! We'll be in touch soon.`;
   volMsg.className = 'form-msg ok';
   volForm.reset();
 });
@@ -178,11 +215,11 @@ customInput.addEventListener('input', () => {
   updateDonateButton();
 });
 
-donForm.addEventListener('submit', e => {
+donForm.addEventListener('submit', async e => {
   e.preventDefault();
   const name = document.getElementById('d-name');
   const email = document.getElementById('d-email');
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  const emailOk = EMAIL_RE.test(email.value.trim());
 
   name.classList.toggle('invalid', !name.value.trim());
   email.classList.toggle('invalid', !emailOk);
@@ -193,16 +230,21 @@ donForm.addEventListener('submit', e => {
     return;
   }
 
-  const data = {
+  const row = {
     amount: selectedAmount,
     frequency: document.getElementById('d-freq').value,
     name: name.value.trim(),
     email: email.value.trim()
   };
-  // TODO: connect a payment processor (Stripe, PayPal, Givebutter, etc.) and send the donor there.
-  console.log('Donation:', data);
 
-  donMsg.textContent = `Thank you, ${data.name}! Payment processing will be connected soon.`;
+  // TODO: when a payment processor (Stripe, etc.) is connected, send the donor to checkout here.
+  const ok = await saveRow('donations', row);
+  if (!ok) {
+    donMsg.textContent = 'Something went wrong. Please try again.';
+    donMsg.className = 'form-msg err';
+    return;
+  }
+  donMsg.textContent = `Thank you, ${row.name}! Your pledge has been received.`;
   donMsg.className = 'form-msg ok';
 });
 
@@ -230,11 +272,11 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 const form = document.getElementById('signup-form');
 if (form) {
   const msg = document.getElementById('form-msg');
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = form.name;
     const email = form.email;
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    const emailOk = EMAIL_RE.test(email.value.trim());
 
     name.classList.toggle('invalid', !name.value.trim());
     email.classList.toggle('invalid', !emailOk);
@@ -245,7 +287,12 @@ if (form) {
       return;
     }
 
-    // TODO: send to your email service (Mailchimp, ConvertKit, etc.)
+    const ok = await saveRow('newsletter', { name: name.value.trim(), email: email.value.trim() });
+    if (!ok) {
+      msg.textContent = 'Something went wrong. Please try again.';
+      msg.className = 'form-msg err';
+      return;
+    }
     msg.textContent = `Thank you, ${name.value.trim()}! You're on the list.`;
     msg.className = 'form-msg ok';
     form.reset();
